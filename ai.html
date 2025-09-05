@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAdvisor</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, #4CAF50, #2E7D32);
+            min-height: 100vh;
+        }
+        .message-gradient {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+        .bot-message-bg {
+            background-color: white;
+        }
+        .animate-typing-dot {
+            animation: typing 1.4s infinite;
+        }
+        .animate-pulse-btn {
+            animation: pulse 1.5s infinite;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes typing {
+            0%, 60%, 100% { transform: scale(0.8); opacity: 0.3; }
+            30% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(255, 87, 34, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(255, 87, 34, 0.6); }
+        }
+        .voice-bar {
+            transition: height 0.1s ease;
+        }
+    </style>
+</head>
+<body class="p-4 lg:p-8 flex flex-col items-center justify-center">
+
+    <!-- Main Container with subtle glass effect -->
+    <div class="bg-white bg-opacity-95 backdrop-blur-2xl rounded-3xl shadow-2xl p-6 lg:p-10 w-full max-w-6xl">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col items-center mb-6 lg:mb-10">
+            <div class="flex items-center">
+                <div class="w-10 h-10 mr-3">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='a' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%2338A169;stop-opacity:1'/><stop offset='100%' style='stop-color:%234CAF50;stop-opacity:1'/></linearGradient><linearGradient id='b' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%233182CE;stop-opacity:1'/><stop offset='100%' style='stop-color:%2363B3ED;stop-opacity:1'/></linearGradient></defs><path d='M50 85c-16.57 0-30-13.43-30-30S33.43 25 50 25s30 13.43 30 30-13.43 30-30 30z' fill='url(%23a)'/><path d='M50 35a15 15 0 0 1 15 15c0 8.28-6.72 15-15 15S35 58.28 35 50c0-8.28 6.72-15 15-15zm-2.5 25.5l-10-10m15 0l-10 10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/><path d='M65 35l10-10' fill='none' stroke='%2338A169' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/><path d='M50 35c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15z' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/><path d='M50 35c8.28 0 15 6.72 15 15s-6.72 15-15 15-15-6.72-15-15 6.72-15 15-15z' fill='none' stroke='url(%23b)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>" alt="AgroAdvisor Logo" class="inline-block">
+                </div>
+                <h1 id="main-title" class="text-4xl lg:text-5xl font-extrabold text-green-800">AgroAdvisor</h1>
+            </div>
+            <p id="subtitle" class="text-lg lg:text-xl text-green-700 font-medium mt-2">Your intelligent farming companion with voice interaction</p>
+        </div>
+        
+        <!-- Language Selector & Status -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6">
+            <button class="lang-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-full transition-all duration-300 active" onclick="changeLanguage('en')">English</button>
+            <button class="lang-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-full transition-all duration-300" onclick="changeLanguage('hi')">हिंदी</button>
+            <button class="lang-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-full transition-all duration-300" onclick="changeLanguage('te')">తెలుగు</button>
+            <button class="lang-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-full transition-all duration-300" onclick="changeLanguage('ta')">தமிழ்</button>
+            <button class="lang-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-full transition-all duration-300" onclick="changeLanguage('bn')">বাংলা</button>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+            
+            <!-- AI Chatbot Section -->
+            <div class="bg-gray-50 rounded-2xl shadow-lg p-6 flex flex-col h-full">
+                <div class="flex items-center mb-4 pb-4 border-b-2 border-green-200">
+                    <div class="text-2xl lg:text-3xl mr-3">🤖</div>
+                    <div id="chat-title" class="text-lg lg:text-xl font-bold text-green-800">AI Farm Assistant</div>
+                </div>
+
+                <!-- Quick Suggestions -->
+                <div class="mb-4">
+                    <h4 class="text-sm font-semibold text-green-800 mb-2">Quick Questions:</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="suggestion-chip bg-green-100 text-green-700 py-1.5 px-3 rounded-full text-sm hover:bg-green-200 transition-colors" onclick="askQuestion('What crops should I grow this season?')">Crop Selection</button>
+                        <button class="suggestion-chip bg-green-100 text-green-700 py-1.5 px-3 rounded-full text-sm hover:bg-green-200 transition-colors" onclick="askQuestion('How to improve soil fertility?')">Soil Health</button>
+                        <button class="suggestion-chip bg-green-100 text-green-700 py-1.5 px-3 rounded-full text-sm hover:bg-green-200 transition-colors" onclick="askQuestion('Best irrigation schedule?')">Irrigation</button>
+                        <button class="suggestion-chip bg-green-100 text-green-700 py-1.5 px-3 rounded-full text-sm hover:bg-green-200 transition-colors" onclick="askQuestion('Organic pest control methods?')">Pest Control</button>
+                    </div>
+                </div>
+
+                <!-- Chat Container -->
+                <div class="flex flex-col flex-grow bg-white rounded-xl overflow-hidden border border-gray-200 shadow-inner">
+                    <div id="chat-messages" class="flex-grow p-4 overflow-y-auto">
+                        <div class="flex items-start mb-4 animate-fade-in">
+                            <div class="w-8 h-8 flex items-center justify-center rounded-full bg-green-500 text-white text-lg mr-2">🌱</div>
+                            <div class="bot-message-bg p-3 rounded-2xl max-w-[85%] border border-green-100 shadow-md">
+                                <span id="welcome-message">👋 Namaste! I'm your AI farming assistant from AgroAdvisor. I can help you with crop recommendations, soil management, pest control, and more. What would you like to know today?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div id="typing-indicator" class="hidden items-center p-4">
+                        <span class="text-gray-500 mr-2">AI is thinking...</span>
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-typing-dot"></div>
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-typing-dot delay-100"></div>
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-typing-dot delay-200"></div>
+                        </div>
+                    </div>
+
+                    <!-- Voice Visualizer -->
+                    <div id="voice-visualizer" class="hidden justify-center items-center py-2 px-4">
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                        <div class="voice-bar w-1.5 bg-green-500 mx-0.5 rounded-full"></div>
+                    </div>
+
+                    <!-- Chat Input & Controls -->
+                    <div class="flex p-4 bg-white border-t border-gray-200">
+                        <input type="text" id="chat-input" class="flex-grow p-3 rounded-l-full border border-gray-300 focus:outline-none focus:border-green-500 transition-colors" placeholder="Type your message..." onkeypress="handleChatKeyPress(event)">
+                        
+                        <input type="file" id="camera-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                        <button id="camera-btn" class="bg-blue-500 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-600 transition-all duration-300 ml-2" onclick="openCameraInput()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        
+                        <button id="voice-input-btn" class="bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-600 transition-all duration-300 ml-2 animate-fade-in" onclick="toggleVoiceInput()">
+                            <span class="text-xl">🎤</span>
+                        </button>
+                        <button id="send-btn" class="bg-green-500 text-white font-semibold py-2 px-6 rounded-r-full hover:bg-green-600 transition-colors duration-300 ml-2" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Section -->
+            <div class="bg-gray-50 rounded-2xl shadow-lg p-6 flex flex-col h-full">
+                <div class="flex items-center mb-4 pb-4 border-b-2 border-blue-200">
+                    <div class="text-2xl lg:text-3xl mr-3">🌤️</div>
+                    <div id="weather-title" class="text-lg lg:text-xl font-bold text-blue-800">Weather Forecast</div>
+                </div>
+
+                <div class="flex flex-col flex-grow">
+                    <div class="flex space-x-2 mb-4">
+                        <input type="text" id="location-input" class="flex-grow p-3 rounded-full border border-gray-300 focus:outline-none focus:border-blue-500" placeholder="Enter city (e.g., Delhi, Mumbai)" onkeypress="handleWeatherKeyPress(event)">
+                        <button class="weather-btn bg-blue-500 text-white py-2 px-6 rounded-full font-semibold hover:bg-blue-600 transition-colors" onclick="getWeather()">Search</button>
+                    </div>
+
+                    <div id="weather-display" class="flex-grow rounded-2xl text-center flex flex-col justify-center items-center p-6 text-white overflow-hidden relative">
+                        <!-- Initial Welcome Screen -->
+                        <div id="weather-welcome-screen" class="p-6 text-gray-700 text-center animate-fade-in">
+                            <h3 class="text-xl font-bold mb-4">🌍 Weather Information</h3>
+                            <p class="mb-4 text-sm">Enter your location to get real-time weather data. </p>
+                            <div class="bg-blue-100 text-blue-800 p-3 rounded-xl mb-3 text-sm border-l-4 border-blue-500">
+                                <strong>Tip:</strong> Get personalized advice based on current weather for optimal farming decisions.
+                            </div>
+                            <div class="bg-blue-100 text-blue-800 p-3 rounded-xl text-sm border-l-4 border-blue-500">
+                                <strong>Voice Command:</strong> Say "Get weather for [city name]" to fetch data.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-6 text-center text-gray-500 text-sm">
+            &copy; 2024 AgroAdvisor. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        const __apiKey = ""; // API key for Gemini. Will be provided by runtime.
+        const __geminiApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${__apiKey}`;
+        const __geminiFlashImageApiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${__apiKey}`;
+
+        let currentLanguage = 'en';
+        let isListening = false;
+        let recognition = null;
+        let isSpeaking = false;
+        let lastBotResponse = '';
+        let isProcessingImage = false;
+
+        // Translations for UI
+        const translations = {
+            en: {
+                'main-title': 'AgroAdvisor',
+                'subtitle': 'Your intelligent farming companion with voice interaction',
+                'chat-title': 'AI Farm Assistant',
+                'weather-title': 'Weather Forecast',
+                'welcome-message': '👋 Namaste! I\'m your AI farming assistant from AgroAdvisor. I can help you with crop recommendations, soil management, pest control, and more. What would you like to know today?'
+            },
+            hi: {
+                'main-title': 'एग्रोएडवाइजर',
+                'subtitle': 'आवाज़ के साथ आपका बुद्धिमान कृषि साथी',
+                'chat-title': 'AI कृषि सहायक',
+                'weather-title': 'मौसम पूर्वानुमान',
+                'welcome-message': '🙏 नमस्ते! मैं एग्रोएडवाइजर से आपका AI कृषि सहायक हूं। मैं फसल की सिफारिश, मिट्टी प्रबंधन, कीट नियंत्रण और आधुनिक कृषि तकनीकों में आपकी सहायता कर सकता हूं। आज आप क्या जानना चाहेंगे?'
+            },
+            te: {
+                'main-title': 'ఆగ్రోఅడ్వైజర్',
+                'subtitle': 'వాయిస్ ఇంటరాక్షన్‌తో మీ తెలివైన వ్యవసాయ సహచరుడు',
+                'chat-title': 'AI ఫార్మ్ అసిస్టెంట్',
+                'weather-title': 'వాతావరణ సూచన',
+                'welcome-message': '🙏 నమస్తే! నేను ఆగ్రోఅడ్వైజర్ నుండి మీ AI వ్యవసాయ సహాయకుడిని. నేను పంటల సిఫార్సులు, నేల నిర్వహణ, తెగుళ్ల నియంత్రణ మరియు మరిన్నింటితో మీకు సహాయపడగలను. మీరు ఈరోజు ఏమి తెలుసుకోవాలనుకుంటున్నారు?'
+            },
+            ta: {
+                'main-title': 'அக்ரோஅட்வைசர்',
+                'subtitle': 'குரல் தொடர்புடன் உங்கள் புத்திசாலி விவசாய துணையாளர்',
+                'chat-title': 'AI பண்ணை உதவியாளர்',
+                'weather-title': 'வானிலை அறிக்கை',
+                'welcome-message': '🙏 வணக்கம்! நான் அக்ரோஅட்வைசர் நிறுவனத்திடம் இருந்து உங்கள் AI விவசாய உதவியாளர். பயிர் பரிந்துரைகள், மண் மேலாண்மை, பூச்சி கட்டுப்பாடு மற்றும் பலவற்றில் நான் உங்களுக்கு உதவ முடியும். இன்று நீங்கள் என்ன தெரிந்து கொள்ள விரும்புகிறீர்கள்?'
+            },
+            bn: {
+                'main-title': 'এগ্রোঅ্যাডভাইজার',
+                'subtitle': 'ভয়েஸ் ইন্টারেকশনের সাথে আপনার বুদ্ধিমান কৃষি সঙ্গী',
+                'chat-title': 'এআই ফার্ম অ্যাসিস্ট্যান্ট',
+                'weather-title': 'আবহাওয়ার পূর্বাভাস',
+                'welcome-message': '🙏 নমস্কার! আমি এগ্রোঅ্যাডভাইজার থেকে আপনার এআই কৃষি সহকারী। আমি আপনাকে ফসল সুপারিশ, মাটি ব্যবস্থাপনা, কীটপতঙ্গ নিয়ন্ত্রণ এবং আরও অনেক কিছুতে সাহায্য করতে পারি। আজ আপনি কি জানতে চান?'
+            }
+        };
+
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const weatherDisplay = document.getElementById('weather-display');
+        const locationInput = document.getElementById('location-input');
+        const voiceVisualizer = document.getElementById('voice-visualizer');
+        const voiceInputBtn = document.getElementById('voice-input-btn');
+        let recognitionTimeout = null;
+        const chatHistory = [];
+        let botSpeaking = false;
+        
+        let activeListening = false; // New state for actively listening for a command
+
+        // Utility functions
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-white p-4 rounded-lg shadow-lg border border-green-500 text-green-800 font-semibold text-sm animate-fade-in';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function getRecognitionLanguage(lang) {
+            const langMap = {'en': 'en-IN', 'hi': 'hi-IN', 'te': 'te-IN', 'ta': 'ta-IN', 'bn': 'bn-IN'};
+            return langMap[lang] || 'en-IN';
+        }
+        
+        // UI & Chat Functions
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lang-btn[onclick="changeLanguage('${lang}')"]`).classList.add('active');
+
+            const texts = translations[lang];
+            if (texts) {
+                for (let key in texts) {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.textContent = texts[key];
+                    }
+                }
+            }
+
+            if (recognition) {
+                recognition.lang = getRecognitionLanguage(lang);
+            }
+            showNotification(`Language set to ${lang.toUpperCase()}`);
+        }
+
+        async function askQuestion(question) {
+            chatInput.value = question;
+            await sendMessage();
+        }
+        
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        async function sendMessage(isVoiceInput = false) {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addMessageToChat('user', message, isVoiceInput);
+            chatInput.value = '';
+            
+            showTypingIndicator();
+            
+            try {
+                const contents = chatHistory.map(entry => ({
+                    role: entry.role === 'user' ? 'user' : 'model',
+                    parts: [{ text: entry.message }]
+                }));
+                contents.push({ role: 'user', parts: [{ text: message }] });
+
+                const systemInstruction = {
+                    parts: [{ text: "You are a helpful agricultural expert and smart farming assistant. Provide concise, accurate advice on crops, soil, pests, and irrigation. Your responses should be helpful to farmers. Use a friendly tone. Mention the source of your information if it's from a specific tool or data source." }]
+                };
+
+                const payload = {
+                    contents,
+                    tools: [{ "google_search": {} }],
+                    systemInstruction
+                };
+
+                const response = await fetch(__geminiApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    addMessageToChat('bot', text, isVoiceInput);
+                    lastBotResponse = text;
+                } else {
+                    addMessageToChat('bot', "I'm sorry, I couldn't get a response. Please try again.");
+                }
+
+            } catch (error) {
+                console.error('Error fetching chat response:', error);
+                addMessageToChat('bot', "An error occurred while fetching the response. Please try again.");
+            } finally {
+                hideTypingIndicator();
+            }
+        }
+
+        function addMessageToChat(role, message, isVoice = false, imageUrl = null) {
+            const messageEl = document.createElement('div');
+            messageEl.classList.add('flex', 'mb-4', 'animate-fade-in');
+            
+            let messageContent = ``;
+            if (role === 'user') {
+                messageEl.classList.add('justify-end');
+                let imageHtml = imageUrl ? `<div class="mt-2"><img src="${imageUrl}" class="rounded-lg max-w-full h-auto" /></div>` : '';
+                messageContent = `<div class="message-gradient text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-md">
+                                    <div>${message}</div>
+                                    ${imageHtml}
+                                  </div>`;
+            } else {
+                messageEl.classList.add('justify-start');
+                
+                // Process the message for clean, separate lines
+                const lines = message.split('\n');
+                let formattedMessage = '';
+                
+                // Check if it looks like a list
+                const isList = lines.length > 1 && lines.every(line => line.match(/^\s*[-\*]|\d+\.\s/));
+                
+                if (isList) {
+                    formattedMessage = '<ul class="list-disc pl-5 space-y-2">';
+                    lines.forEach(line => {
+                        const cleanLine = line.replace(/^\s*[-\*]|\d+\.\s/, '').trim();
+                        formattedMessage += `<li>${cleanLine}</li>`;
+                    });
+                    formattedMessage += '</ul>';
+                } else {
+                    formattedMessage = lines.join('<br>');
+                }
+
+                messageContent = `
+                    <div class="w-8 h-8 flex items-center justify-center rounded-full bg-green-500 text-white text-lg mr-2 flex-shrink-0">🌱</div>
+                    <div class="bot-message-bg p-3 rounded-2xl rounded-tl-none max-w-[85%] shadow-md relative">
+                        <div>${formattedMessage}</div>
+                        <button class="absolute top-2 right-2 bg-gray-100 bg-opacity-70 rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-gray-200 transition-colors" onclick="speakMessage(this)">🔊</button>
+                    </div>
+                `;
+            }
+            messageEl.innerHTML = messageContent;
+            chatMessages.appendChild(messageEl);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            chatHistory.push({ role, message });
+        }
+        
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+
+        function handleWeatherKeyPress(event) {
+            if (event.key === 'Enter') {
+                getWeather();
+            }
+        }
+
+        async function getWeather() {
+            const city = locationInput.value.trim();
+            if (!city) {
+                showNotification("Please enter a city name.");
+                return;
+            }
+            
+            weatherDisplay.innerHTML = `
+                <div class="flex items-center justify-center text-white text-lg">
+                    <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-white mr-3"></div>
+                    Loading weather for ${city}...
+                </div>
+            `;
+            weatherDisplay.className = 'flex-grow rounded-2xl text-center flex flex-col justify-center items-center p-6 text-white overflow-hidden relative bg-blue-500 animate-fade-in';
+
+            try {
+                // Open-Meteo Geocoding API to get lat/lon from city name
+                const geocodingUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}`;
+                const geocodingResponse = await fetch(geocodingUrl);
+                const geoData = await geocodingResponse.json();
+
+                if (!geoData || !geoData.results || geoData.results.length === 0) {
+                    weatherDisplay.innerHTML = `<div class="text-white text-center p-4">City not found. Please try a different location.</div>`;
+                    return;
+                }
+
+                const { latitude, longitude } = geoData.results[0];
+                const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&hourly=relative_humidity_2m,pressure_msl&daily=temperature_2m_max,temperature_2m_min,weathercode,sunrise,sunset,precipitation_sum&forecast_days=7&timezone=auto`;
+                const weatherResponse = await fetch(weatherUrl);
+                const weatherData = await weatherResponse.json();
+
+                if (weatherData.current_weather) {
+                    const current = weatherData.current_weather;
+                    
+                    // Find the index of the current time in the hourly data
+                    const currentTime = current.time.substring(0, 13); // Format to match hourly time
+                    const hourlyIndex = weatherData.hourly.time.findIndex(time => time.startsWith(currentTime));
+
+                    const humidity = hourlyIndex !== -1 ? weatherData.hourly.relative_humidity_2m[hourlyIndex] : 'N/A';
+                    const pressure = hourlyIndex !== -1 ? weatherData.hourly.pressure_msl[hourlyIndex] : 'N/A';
+                    
+                    const farmingAdvice = getFarmingAdvice(current);
+                    
+                    // Start building the HTML for the weather display
+                    let weatherHtml = `
+                        <div class="relative z-10 p-4">
+                            <h3 class="text-3xl font-bold mb-2">${geoData.results[0].name}</h3>
+                            <div class="text-6xl font-extrabold mb-2">${Math.round(current.temperature)}°C</div>
+                            <div class="text-lg mb-4 capitalize">${getWeatherDescription(current.weathercode)}</div>
+                            <div class="grid grid-cols-2 gap-4 text-sm font-medium">
+                                <div class="bg-white bg-opacity-20 p-3 rounded-lg">Humidity: ${humidity}%</div>
+                                <div class="bg-white bg-opacity-20 p-3 rounded-lg">Wind: ${current.windspeed} km/h</div>
+                                <div class="bg-white bg-opacity-20 p-3 rounded-lg">Pressure: ${pressure} hPa</div>
+                                <div class="bg-white bg-opacity-20 p-3 rounded-lg">Precipitation: ${weatherData.daily.precipitation_sum[0] || 0} mm</div>
+                            </div>
+                            <div class="mt-4 text-sm bg-white bg-opacity-20 p-3 rounded-lg">
+                                <strong>Farming Tip:</strong> ${farmingAdvice}
+                            </div>
+                        </div>
+                        <div class="w-full mt-6 bg-white bg-opacity-10 backdrop-blur-sm p-4 rounded-xl text-center">
+                            <h4 class="text-xl font-semibold mb-3">7-Day Forecast</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 text-xs font-medium">
+                    `;
+                    
+                    const dailyData = weatherData.daily;
+                    for(let i = 0; i < dailyData.time.length; i++) {
+                        const date = new Date(dailyData.time[i]);
+                        const dayName = date.toLocaleDateString('en-US', { weekday: 'short' });
+                        const icon = getWeatherIcon(dailyData.weathercode[i]);
+                        const tempMax = Math.round(dailyData.temperature_2m_max[i]);
+                        const tempMin = Math.round(dailyData.temperature_2m_min[i]);
+                        const sunrise = new Date(dailyData.sunrise[i]).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                        const sunset = new Date(dailyData.sunset[i]).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+                        weatherHtml += `
+                            <div class="bg-white bg-opacity-10 p-2 rounded-lg text-center">
+                                <div class="font-bold mb-1">${dayName}</div>
+                                <div class="text-2xl">${icon}</div>
+                                <div class="font-medium">${tempMax}° / ${tempMin}°</div>
+                                <div class="mt-2 text-[10px]">
+                                    <div>🌅 ${sunrise}</div>
+                                    <div>🌇 ${sunset}</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    weatherHtml += `
+                            </div>
+                        </div>
+                    `;
+
+                    weatherDisplay.innerHTML = weatherHtml;
+                    weatherDisplay.classList.add('bg-blue-500'); // Ensure background is set
+                } else {
+                    weatherDisplay.innerHTML = `<div class="text-white text-center p-4">No weather data available for this location.</div>`;
+                }
+
+            } catch (error) {
+                console.error('Error fetching weather:', error);
+                weatherDisplay.innerHTML = `<div class="text-white text-center p-4">An error occurred. Please check the city name and try again.</div>`;
+            }
+        }
+        
+        function getWeatherDescription(code) {
+            const descriptions = {
+                0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+                45: 'Fog', 48: 'Depositing rime fog', 51: 'Light drizzle', 53: 'Moderate drizzle',
+                55: 'Dense drizzle', 56: 'Light freezing drizzle', 57: 'Dense freezing drizzle',
+                61: 'Slight rain', 63: 'Moderate rain', 65: 'Heavy rain',
+                66: 'Light freezing rain', 67: 'Heavy freezing rain', 71: 'Slight snow fall',
+                73: 'Moderate snow fall', 75: 'Heavy snow fall', 77: 'Snow grains',
+                80: 'Slight rain showers', 81: 'Moderate rain showers', 82: 'Violent rain showers',
+                85: 'Slight snow showers', 86: 'Heavy snow showers', 95: 'Thunderstorm',
+                96: 'Thunderstorm with slight hail', 99: 'Thunderstorm with heavy hail'
+            };
+            return descriptions[code] || 'Unknown weather';
+        }
+
+        function getWeatherIcon(code) {
+            const icons = {
+                0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
+                45: '🌫️', 48: '🌫️', 51: '🌧️', 53: '🌧️',
+                55: '🌧️', 56: '🧊', 57: '🧊',
+                61: '🌦️', 63: '🌧️', 65: '🌧️',
+                66: '🧊', 67: '🧊', 71: '🌨️',
+                73: '🌨️', 75: '🌨️', 77: '❄️',
+                80: '🌧️', 81: '🌧️', 82: '🌧️',
+                85: '🌨️', 86: '🌨️', 95: '⛈️',
+                96: '⛈️', 99: '⛈️'
+            };
+            return icons[code] || '❓';
+        }
+
+        function getFarmingAdvice(weather) {
+            const temp = weather.temperature;
+            const wind = weather.windspeed;
+            const code = weather.weathercode;
+
+            if (code >= 61 && code <= 82) {
+                return "Rain is expected. Prepare for drainage and protect young plants. It's a good time for sowing crops like Rice and Maize.";
+            } else if (temp > 35) {
+                return "High temperatures detected. Ensure proper irrigation and consider mulching to retain soil moisture. Avoid working in the field during peak heat.";
+            } else if (wind > 20) {
+                return "Strong winds are active. Secure tall plants and check for any damage. Consider adding windbreaks if needed.";
+            } else if (code >= 95) {
+                return "Thunderstorm expected. Move equipment to a safe place and avoid being in open fields. Harvest is risky, so wait for the weather to clear.";
+            } else if (temp < 10) {
+                return "Cool weather. This is an excellent time for Rabi crops like Wheat and Mustard. Protect sensitive crops from frost.";
+            } else {
+                return "Favorable weather conditions. Continue with regular farming activities like weeding and fertilizing.";
+            }
+        }
+        
+        // --- VOICE ASSISTANT UPGRADES ---
+        function toggleVoiceInput() {
+            if (isListening) {
+                stopVoiceRecognition();
+                showNotification("Voice input stopped.");
+            } else {
+                startVoiceRecognition();
+            }
+        }
+
+        function startVoiceRecognition() {
+            if (!('webkitSpeechRecognition' in window)) {
+                showNotification("Voice recognition not supported in your browser.");
+                return;
+            }
+
+            if (recognition && isListening) {
+                stopVoiceRecognition();
+                return;
+            }
+
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false; // Set to false to stop after a single utterance
+            recognition.interimResults = true; // Still use for real-time transcription
+            recognition.lang = getRecognitionLanguage(currentLanguage);
+
+            let finalTranscript = '';
+            let isFinalResultReceived = false;
+
+            recognition.onstart = function() {
+                isListening = true;
+                voiceInputBtn.classList.add('animate-pulse-btn');
+                voiceVisualizer.style.display = 'flex';
+                showNotification("Listening... Speak now.");
+            };
+
+            recognition.onresult = function(event) {
+                clearTimeout(recognitionTimeout);
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript;
+                        isFinalResultReceived = true;
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                
+                chatInput.value = finalTranscript + interimTranscript;
+                
+                if (isFinalResultReceived) {
+                    processVoiceCommand(finalTranscript);
+                } else {
+                    // Stop recognition if there's no speech for 1.5 seconds
+                    recognitionTimeout = setTimeout(() => {
+                        stopVoiceRecognition();
+                    }, 1500);
+                }
+            };
+
+            recognition.onerror = function(event) {
+                console.error(event.error);
+                showNotification(`Voice error: ${event.error}. Please try again.`);
+                isListening = false;
+                voiceInputBtn.classList.remove('animate-pulse-btn');
+                voiceVisualizer.style.display = 'none';
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                voiceInputBtn.classList.remove('animate-pulse-btn');
+                voiceVisualizer.style.display = 'none';
+                clearTimeout(recognitionTimeout);
+                showNotification("Voice input finished.");
+            };
+
+            recognition.start();
+        }
+
+        function stopVoiceRecognition() {
+            if (recognition) {
+                recognition.stop();
+            }
+        }
+
+        function processVoiceCommand(transcript) {
+            const command = transcript.toLowerCase().trim();
+            const weatherMatch = command.match(/weather for (.+)/);
+
+            if (weatherMatch && weatherMatch[1]) {
+                handleVoiceWeatherCommand(weatherMatch[1]);
+            } else {
+                sendMessage(true);
+            }
+            // Explicitly stop listening after processing
+            stopVoiceRecognition();
+        }
+
+        function handleVoiceWeatherCommand(city) {
+            locationInput.value = city;
+            getWeather();
+            showNotification(`Getting weather for ${city}`);
+        }
+        
+        function speakMessage(button) {
+            if (botSpeaking) {
+                window.speechSynthesis.cancel();
+                botSpeaking = false;
+                return;
+            }
+
+            const messageElement = button.parentElement;
+            const textToSpeak = messageElement.textContent.replace('🔊', '').trim();
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            
+            utterance.lang = getRecognitionLanguage(currentLanguage);
+            
+            const voices = window.speechSynthesis.getVoices();
+            const selectedVoice = voices.find(voice => voice.lang === utterance.lang);
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            }
+
+            utterance.onstart = () => { botSpeaking = true; };
+            utterance.onend = () => { botSpeaking = false; };
+            utterance.onerror = (e) => { console.error('TTS error', e); botSpeaking = false; };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Voice Visualizer Animation
+        setInterval(() => {
+            if (isListening || botSpeaking) {
+                const bars = document.querySelectorAll('.voice-bar');
+                bars.forEach(bar => {
+                    const height = Math.random() * 50 + 10;
+                    bar.style.height = `${height}px`;
+                });
+            } else {
+                const bars = document.querySelectorAll('.voice-bar');
+                bars.forEach(bar => {
+                    bar.style.height = '10px';
+                });
+            }
+        }, 150);
+        
+        // --- CAMERA & IMAGE PROCESSING ---
+        function openCameraInput() {
+            document.getElementById('camera-input').click();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (isProcessingImage) {
+                showNotification("I'm already processing an image. Please wait.");
+                return;
+            }
+
+            isProcessingImage = true;
+            const reader = new FileReader();
+
+            reader.onload = async (e) => {
+                const base64Data = e.target.result.split(',')[1];
+                const imageUrl = e.target.result;
+
+                // Add user message with the image to the chat
+                addMessageToChat('user', 'Image uploaded for analysis:', false, imageUrl);
+                showTypingIndicator();
+
+                try {
+                    const payload = {
+                        contents: [{
+                            parts: [
+                                { text: "Analyze this image and provide a farming-related diagnosis or advice." },
+                                {
+                                    inlineData: {
+                                        mimeType: file.type,
+                                        data: base64Data
+                                    }
+                                }
+                            ]
+                        }],
+                    };
+
+                    const response = await fetch(__geminiApiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (text) {
+                        addMessageToChat('bot', text);
+                    } else {
+                        addMessageToChat('bot', "I'm sorry, I couldn't analyze the image. Please try again.");
+                    }
+
+                } catch (error) {
+                    console.error('Error analyzing image:', error);
+                    addMessageToChat('bot', "An error occurred while analyzing the image. Please try again.");
+                }
